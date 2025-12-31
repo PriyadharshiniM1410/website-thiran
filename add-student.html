@@ -32,117 +32,98 @@
 
 <div class="bg-white rounded-xl shadow-lg p-8">
 
-<!-- ================= PERSONAL DETAILS ================= -->
-<form id="personalForm">
-  <h2 class="text-2xl font-bold mb-6">Personal Details</h2>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <div>
-      <label class="block font-semibold mb-1">First Name *</label>
-      <input id="firstname" class="w-full border rounded p-2" />
+  <!-- ================= PERSONAL DETAILS ================= -->
+  <form id="personalForm">
+    <h2 class="text-2xl font-bold mb-6">Personal Details</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block font-semibold mb-1">First Name *</label>
+        <input id="firstname" class="w-full border rounded p-2" />
+      </div>
+      <div>
+        <label class="block font-semibold mb-1">Last Name *</label>
+        <input id="lastname" class="w-full border rounded p-2" />
+      </div>
     </div>
-    <div>
-      <label class="block font-semibold mb-1">Last Name *</label>
-      <input id="lastname" class="w-full border rounded p-2" />
+    <div class="mt-4">
+      <label class="block font-semibold mb-1">Username *</label>
+      <input id="username" class="w-full border rounded p-2" />
     </div>
-  </div>
-
-  <div class="mt-4">
-    <label class="block font-semibold mb-1">Username *</label>
-    <input id="username" class="w-full border rounded p-2" />
-  </div>
-
-  <div class="mt-4">
-    <label class="block font-semibold mb-1">Email *</label>
-    <input id="email" type="email" class="w-full border rounded p-2" />
-  </div>
-
-  <div class="mt-4">
-    <label class="block font-semibold mb-1">Phone Number *</label>
-    <input id="phoneNumber" class="w-full border rounded p-2" />
-  </div>
-
-  <div class="mt-4">
-    <label class="block font-semibold mb-1">About Me</label>
-    <textarea id="description" rows="3" class="w-full border rounded p-2"></textarea>
-  </div>
-
-  <div class="mt-4">
-    <label class="block font-semibold mb-1">LinkedIn Profile</label>
-    <input id="linkedInProfile" class="w-full border rounded p-2" />
-  </div>
-
-  <div class="mt-4">
-    <label class="block font-semibold mb-1">Portfolio Website</label>
-    <input id="portfolioUrl" class="w-full border rounded p-2" />
-  </div>
-
-  <button type="submit" class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white w-full py-3 rounded font-semibold">
-    Submit 
-  </button>
-</form>
-
-<!-- ================= EDUCATION ================= -->
-<form id="educationForm" class="hidden mt-6">
-  <h2 class="text-2xl font-bold mb-6">Education Details</h2>
-
-  <label class="block font-semibold mb-1">College</label>
-  <select id="collegeSelect" class="w-full border rounded p-2"></select>
-
-  <label class="block font-semibold mt-4 mb-1">Department</label>
-  <select id="departmentSelect" class="w-full border rounded p-2"></select>
-
-  <label class="block font-semibold mt-4 mb-1">Qualification</label>
-  <select id="qualificationSelect" class="w-full border rounded p-2"></select>
-
-  <button class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white w-full py-3 rounded font-semibold">
-    Submit 
-  </button>
-</form>
-
-<!-- ================= SKILLS ================= -->
-<form id="skillsForm" class="hidden mt-6">
-  <h2 class="text-2xl font-bold mb-4">Select Skills</h2>
-
-  <div class="flex gap-2">
-    <select id="skillsDropdown" class="border rounded p-2 flex-1">
-      <!-- Options loaded dynamically -->
-    </select>
-    <button type="button" id="addSkillBtn" class="bg-gray-300 px-4 py-2 rounded">Add Skill</button>
-  </div>
-
-  <ul id="skillsList" class="mt-4 list-disc list-inside text-gray-700"></ul>
-
-  <button type="submit" class="mt-6 bg-indigo-600 text-white w-full py-3 rounded font-semibold">
-    Submit 
-  </button>
-</form>
-
-<!-- ================= PROJECTS ================= -->
-<form id="projectsForm" class="hidden mt-6">
-  <h2 class="text-2xl font-bold mb-6">Projects</h2>
-
-  <div id="projectsContainer" class="space-y-4">
-    <div class="project-item border rounded p-4">
-      <label class="block font-semibold mb-1">Project Name *</label>
-      <input class="w-full border rounded p-2 projectName" />
-
-      <label class="block font-semibold mt-2 mb-1">Project Description *</label>
-      <textarea class="w-full border rounded p-2 projectDesc"></textarea>
-
-      <label class="block font-semibold mt-2 mb-1">GitHub / Website URL</label>
-      <input class="w-full border rounded p-2 projectLink" />
+    <div class="mt-4">
+      <label class="block font-semibold mb-1">Email *</label>
+      <input id="email" type="email" class="w-full border rounded p-2" />
     </div>
-  </div>
+    <div class="mt-4">
+      <label class="block font-semibold mb-1">Phone Number *</label>
+      <input id="phoneNumber" class="w-full border rounded p-2" />
+    </div>
+    <div class="mt-4">
+      <label class="block font-semibold mb-1">About Me</label>
+      <textarea id="description" rows="3" class="w-full border rounded p-2"></textarea>
+    </div>
+    <div class="mt-4">
+      <label class="block font-semibold mb-1">LinkedIn Profile</label>
+      <input id="linkedInProfile" class="w-full border rounded p-2" />
+    </div>
+    <div class="mt-4">
+      <label class="block font-semibold mb-1">Portfolio Website</label>
+      <input id="portfolioUrl" class="w-full border rounded p-2" />
+    </div>
+    <button type="submit" class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white w-full py-3 rounded font-semibold">
+      Submit 
+    </button>
+  </form>
 
-  <button type="button" id="addProjectBtn" class="mt-4 bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-4 rounded">
-    + Add Another Project
-  </button>
+  <!-- ================= EDUCATION ================= -->
+  <form id="educationForm" class="hidden mt-6">
+    <h2 class="text-2xl font-bold mb-6">Education Details</h2>
+    <label class="block font-semibold mb-1">College</label>
+    <select id="collegeSelect" class="w-full border rounded p-2"></select>
 
-  <button class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white w-full py-3 rounded font-semibold">
-    Submit 
-  </button>
-</form>
+    <label class="block font-semibold mt-4 mb-1">Department</label>
+    <select id="departmentSelect" class="w-full border rounded p-2"></select>
+
+    <label class="block font-semibold mt-4 mb-1">Qualification</label>
+    <select id="qualificationSelect" class="w-full border rounded p-2"></select>
+
+    <button class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white w-full py-3 rounded font-semibold">
+      Submit 
+    </button>
+  </form>
+
+  <!-- ================= SKILLS ================= -->
+  <form id="skillsForm" class="hidden mt-6">
+    <h2 class="text-2xl font-bold mb-4">Skills</h2>
+    <div class="flex gap-2">
+      <select id="skillsDropdown" class="border rounded p-2 flex-1"></select>
+      <button type="button" id="addSkillBtn" class="bg-gray-300 px-4 py-2 rounded">Add Skill</button>
+    </div>
+    <ul id="skillsList" class="mt-4 list-disc list-inside text-gray-700"></ul>
+    <button type="submit" class="mt-6 bg-indigo-600 text-white w-full py-3 rounded font-semibold">
+      Submit 
+    </button>
+  </form>
+
+  <!-- ================= PROJECTS ================= -->
+  <form id="projectsForm" class="hidden mt-6">
+    <h2 class="text-2xl font-bold mb-6">Projects</h2>
+    <div id="projectsContainer" class="space-y-4">
+      <div class="project-item border rounded p-4">
+        <label class="block font-semibold mb-1">Project Name *</label>
+        <input class="w-full border rounded p-2 projectName" />
+        <label class="block font-semibold mt-2 mb-1">Project Description *</label>
+        <textarea class="w-full border rounded p-2 projectDesc"></textarea>
+        <label class="block font-semibold mt-2 mb-1">GitHub / Website URL</label>
+        <input class="w-full border rounded p-2 projectLink" />
+      </div>
+    </div>
+    <button type="button" id="addProjectBtn" class="mt-4 bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-4 rounded">
+      + Add Another Project
+    </button>
+    <button class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white w-full py-3 rounded font-semibold">
+      Submit 
+    </button>
+  </form>
 
 </div>
 </main>
@@ -150,16 +131,9 @@
 <script>
 const API="https://thiran-r3wv.onrender.com/api";
 let studentId=null;
-
-/* ------------------- LOAD DROPDOWNS ------------------- */
-const skillsDropdown=document.getElementById("skillsDropdown");
-const skillsList=document.getElementById("skillsList");
-const collegeSelect=document.getElementById("collegeSelect");
-const departmentSelect=document.getElementById("departmentSelect");
-const qualificationSelect=document.getElementById("qualificationSelect");
-
 let selectedSkills=[];
 
+/* ------------------- LOAD PREDEFINED OPTIONS ------------------- */
 async function loadPredefinedOptions(){
   const [skillsRes,collegesRes,deptsRes,qualsRes]=await Promise.all([
     fetch(`${API}/skills`), fetch(`${API}/colleges`),
@@ -169,10 +143,15 @@ async function loadPredefinedOptions(){
     skillsRes.json(), collegesRes.json(), deptsRes.json(), qualsRes.json()
   ]);
 
-  skills.forEach(s=>skillsDropdown.append(new Option(s.name, s._id||s.id)));
-  colleges.forEach(c=>collegeSelect.append(new Option(c.name, c.id)));
-  departments.forEach(d=>departmentSelect.append(new Option(d.name, d.id)));
-  qualifications.forEach(q=>qualificationSelect.append(new Option(q.name, q.id)));
+  const skillsDropdown=document.getElementById("skillsDropdown");
+  const collegeSelect=document.getElementById("collegeSelect");
+  const departmentSelect=document.getElementById("departmentSelect");
+  const qualificationSelect=document.getElementById("qualificationSelect");
+
+  skills.forEach(s=>skillsDropdown.append(new Option(s.name,s._id||s.id)));
+  colleges.forEach(c=>collegeSelect.append(new Option(c.name,c.id)));
+  departments.forEach(d=>departmentSelect.append(new Option(d.name,d.id)));
+  qualifications.forEach(q=>qualificationSelect.append(new Option(q.name,q.id)));
 }
 
 /* ------------------- TAB LOGIC ------------------- */
@@ -191,12 +170,10 @@ function show(tab){
   educationForm.classList.add("hidden");
   skillsForm.classList.add("hidden");
   projectsForm.classList.add("hidden");
-
   [tabPersonal,tabEducation,tabSkills,tabProjects].forEach(t=>{
     t.classList.remove("border-b-2","border-indigo-600","text-indigo-600");
     t.classList.add("text-gray-400");
   });
-
   if(tab==="p"){ personalForm.classList.remove("hidden"); tabPersonal.classList.add("border-b-2","border-indigo-600","text-indigo-600"); tabPersonal.classList.remove("text-gray-400"); }
   if(tab==="e"){ educationForm.classList.remove("hidden"); tabEducation.classList.add("border-b-2","border-indigo-600","text-indigo-600"); tabEducation.classList.remove("text-gray-400"); }
   if(tab==="s"){ skillsForm.classList.remove("hidden"); tabSkills.classList.add("border-b-2","border-indigo-600","text-indigo-600"); tabSkills.classList.remove("text-gray-400"); }
@@ -259,7 +236,6 @@ document.getElementById("addSkillBtn").onclick=()=>{
   if(!skillId) return;
   if(selectedSkills.some(s=>s.id===skillId)) return alert("Skill already added");
   selectedSkills.push({id:skillId,name:skillName});
-
   const li=document.createElement("li");
   li.textContent=skillName;
   const removeBtn=document.createElement("button");
