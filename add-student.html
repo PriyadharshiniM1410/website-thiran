@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Student - Thiran</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow fixed top-0 w-full z-10">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+    <a href="index.html" class="text-2xl font-bold text-indigo-600">Thiran</a>
+    <div class="space-x-6">
+      <a href="index.html" class="hover:text-indigo-600">Home</a>
+      <a href="users.html" class="hover:text-indigo-600">Sayur Students</a>
+      <a href="add-student.html" class="bg-indigo-600 text-white px-4 py-2 rounded">Add Student</a>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-5xl mx-auto mt-28 px-4">
+
+<!-- STEP TABS -->
+<div class="flex justify-center gap-6 mb-6">
+  <button id="tabPersonal" class="font-semibold border-b-2 border-indigo-600 text-indigo-600 pb-2">Personal</button>
+  <button id="tabEducation" class="font-semibold text-gray-400 pb-2">Education</button>
+  <button id="tabSkills" class="font-semibold text-gray-400 pb-2">Skills</button>
+  <button id="tabProjects" class="font-semibold text-gray-400 pb-2">Projects</button>
+</div>
+
+<div class="bg-white rounded-xl shadow-lg p-8">
+
+<!-- ================= PERSONAL DETAILS ================= -->
+<form id="personalForm">
+  <h2 class="text-2xl font-bold mb-6">Personal Details</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label class="block font-semibold mb-1">First Name *</label>
+      <input id="firstname" class="w-full border rounded p-2" />
+    </div>
+    <div>
+      <label class="block font-semibold mb-1">Last Name *</label>
+      <input id="lastname" class="w-full border rounded p-2" />
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <label class="block font-semibold mb-1">Username *</label>
+    <input id="username" class="w-full border rounded p-2" />
+  </div>
+
+  <div class="mt-4">
+    <label class="block font-semibold mb-1">Email *</label>
+    <input id="email" type="email" class="w-full border rounded p-2" />
+  </div>
+
+  <div class="mt-4">
+    <label class="block font-semibold mb-1">Phone Number *</label>
+    <input id="phoneNumber" class="w-full border rounded p-2" />
+  </div>
+
+  <div class="mt-4">
+    <label class="block font-semibold mb-1">About Me</label>
+    <textarea id="description" rows="3" class="w-full border rounded p-2"></textarea>
+  </div>
+
+  <div class="mt-4">
+    <label class="block font-semibold mb-1">LinkedIn Profile</label>
+    <input id="linkedInProfile" class="w-full border rounded p-2" />
+  </div>
+
+  <div class="mt-4">
+    <label class="block font-semibold mb-1">Portfolio Website</label>
+    <input id="portfolioUrl" class="w-full border rounded p-2" />
+  </div>
+
+  <button type="submit" class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white w-full py-3 rounded font-semibold">
+    Submit Personal Details
+  </button>
+</form>
+
+<!-- ================= EDUCATION ================= -->
+<form id="educationForm" class="hidden mt-6">
+  <h2 class="text-2xl font-bold mb-6">Education Details</h2>
+
+  <label class="block font-semibold mb-1">College</label>
+  <select id="collegeSelect" class="w-full border rounded p-2"></select>
+
+  <label class="block font-semibold mt-4 mb-1">Department</label>
+  <select id="departmentSelect" class="w-full border rounded p-2"></select>
+
+  <label class="block font-semibold mt-4 mb-1">Qualification</label>
+  <select id="qualificationSelect" class="w-full border rounded p-2"></select>
+
+  <button class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white w-full py-3 rounded font-semibold">
+    Submit Education
+  </button>
+</form>
+
+<!-- ================= SKILLS ================= -->
+<form id="skillsForm" class="hidden mt-6">
+  <h2 class="text-2xl font-bold mb-4">Select Skills</h2>
+
+  <div class="flex gap-2">
+    <select id="skillsDropdown" class="border rounded p-2 flex-1">
+      <!-- Options loaded dynamically -->
+    </select>
+    <button type="button" id="addSkillBtn" class="bg-gray-300 px-4 py-2 rounded">Add Skill</button>
+  </div>
+
+  <ul id="skillsList" class="mt-4 list-disc list-inside text-gray-700"></ul>
+
+  <button type="submit" class="mt-6 bg-indigo-600 text-white w-full py-3 rounded font-semibold">
+    Submit Skills
+  </button>
+</form>
+
+<!-- ================= PROJECTS ================= -->
+<form id="projectsForm" class="hidden mt-6">
+  <h2 class="text-2xl font-bold mb-6">Projects</h2>
+
+  <div id="projectsContainer" class="space-y-4">
+    <div class="project-item border rounded p-4">
+      <label class="block font-semibold mb-1">Project Name *</label>
+      <input class="w-full border rounded p-2 projectName" />
+
+      <label class="block font-semibold mt-2 mb-1">Project Description *</label>
+      <textarea class="w-full border rounded p-2 projectDesc"></textarea>
+
+      <label class="block font-semibold mt-2 mb-1">GitHub / Website URL</label>
+      <input class="w-full border rounded p-2 projectLink" />
+    </div>
+  </div>
+
+  <button type="button" id="addProjectBtn" class="mt-4 bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-4 rounded">
+    + Add Another Project
+  </button>
+
+  <button class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white w-full py-3 rounded font-semibold">
+    Submit Projects
+  </button>
+</form>
+
+</div>
+</main>
+
+<script>
+const API="https://thiran-r3wv.onrender.com/api";
+let studentId=null;
+
+/* ------------------- LOAD DROPDOWNS ------------------- */
+const skillsDropdown=document.getElementById("skillsDropdown");
+const skillsList=document.getElementById("skillsList");
+const collegeSelect=document.getElementById("collegeSelect");
+const departmentSelect=document.getElementById("departmentSelect");
+const qualificationSelect=document.getElementById("qualificationSelect");
+
+let selectedSkills=[];
+
+async function loadPredefinedOptions(){
+  const [skillsRes,collegesRes,deptsRes,qualsRes]=await Promise.all([
+    fetch(`${API}/skills`), fetch(`${API}/colleges`),
+    fetch(`${API}/departments`), fetch(`${API}/qualifications`)
+  ]);
+  const [skills,colleges,departments,qualifications]=await Promise.all([
+    skillsRes.json(), collegesRes.json(), deptsRes.json(), qualsRes.json()
+  ]);
+
+  skills.forEach(s=>skillsDropdown.append(new Option(s.name, s._id||s.id)));
+  colleges.forEach(c=>collegeSelect.append(new Option(c.name, c.id)));
+  departments.forEach(d=>departmentSelect.append(new Option(d.name, d.id)));
+  qualifications.forEach(q=>qualificationSelect.append(new Option(q.name, q.id)));
+}
+
+/* ------------------- TAB LOGIC ------------------- */
+const personalForm=document.getElementById("personalForm");
+const educationForm=document.getElementById("educationForm");
+const skillsForm=document.getElementById("skillsForm");
+const projectsForm=document.getElementById("projectsForm");
+
+const tabPersonal=document.getElementById("tabPersonal");
+const tabEducation=document.getElementById("tabEducation");
+const tabSkills=document.getElementById("tabSkills");
+const tabProjects=document.getElementById("tabProjects");
+
+function show(tab){
+  personalForm.classList.add("hidden");
+  educationForm.classList.add("hidden");
+  skillsForm.classList.add("hidden");
+  projectsForm.classList.add("hidden");
+
+  [tabPersonal,tabEducation,tabSkills,tabProjects].forEach(t=>{
+    t.classList.remove("border-b-2","border-indigo-600","text-indigo-600");
+    t.classList.add("text-gray-400");
+  });
+
+  if(tab==="p"){ personalForm.classList.remove("hidden"); tabPersonal.classList.add("border-b-2","border-indigo-600","text-indigo-600"); tabPersonal.classList.remove("text-gray-400"); }
+  if(tab==="e"){ educationForm.classList.remove("hidden"); tabEducation.classList.add("border-b-2","border-indigo-600","text-indigo-600"); tabEducation.classList.remove("text-gray-400"); }
+  if(tab==="s"){ skillsForm.classList.remove("hidden"); tabSkills.classList.add("border-b-2","border-indigo-600","text-indigo-600"); tabSkills.classList.remove("text-gray-400"); }
+  if(tab==="pr"){ projectsForm.classList.remove("hidden"); tabProjects.classList.add("border-b-2","border-indigo-600","text-indigo-600"); tabProjects.classList.remove("text-gray-400"); }
+}
+
+tabPersonal.onclick=()=>show("p");
+tabEducation.onclick=()=>show("e");
+tabSkills.onclick=()=>show("s");
+tabProjects.onclick=()=>show("pr");
+
+/* ------------------- PERSONAL DETAILS ------------------- */
+personalForm.onsubmit=async e=>{
+  e.preventDefault();
+  if(!firstname.value||!lastname.value||!username.value||!email.value){ alert("Please fill required fields"); return; }
+  const res=await fetch(`${API}/students`,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      firstname:firstname.value,
+      lastname:lastname.value,
+      username:username.value,
+      email:email.value,
+      phoneNumber:phoneNumber.value,
+      description:description.value,
+      linkedInProfile:linkedInProfile.value,
+      portfolioUrl:portfolioUrl.value,
+      roleId:2,
+      status:"PENDING"
+    })
+  });
+  const data=await res.json();
+  studentId=data.id||data._id;
+  alert("Personal details submitted. Now fill Education.");
+  show("e");
+};
+
+/* ------------------- EDUCATION ------------------- */
+educationForm.onsubmit=async e=>{
+  e.preventDefault();
+  await fetch(`${API}/student-educations`,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      studentId,
+      collegeId:collegeSelect.value,
+      departmentId:departmentSelect.value,
+      qualificationId:qualificationSelect.value,
+      status:"PENDING"
+    })
+  });
+  alert("Education submitted. Now select Skills.");
+  show("s");
+};
+
+/* ------------------- SKILLS ------------------- */
+document.getElementById("addSkillBtn").onclick=()=>{
+  const skillId=skillsDropdown.value;
+  const skillName=skillsDropdown.options[skillsDropdown.selectedIndex].text;
+  if(!skillId) return;
+  if(selectedSkills.some(s=>s.id===skillId)) return alert("Skill already added");
+  selectedSkills.push({id:skillId,name:skillName});
+
+  const li=document.createElement("li");
+  li.textContent=skillName;
+  const removeBtn=document.createElement("button");
+  removeBtn.textContent=" x";
+  removeBtn.className="text-red-500 ml-2";
+  removeBtn.onclick=()=>{ selectedSkills=selectedSkills.filter(s=>s.id!==skillId); li.remove(); };
+  li.appendChild(removeBtn);
+  skillsList.appendChild(li);
+};
+
+skillsForm.onsubmit=async e=>{
+  e.preventDefault();
+  if(selectedSkills.length===0){ alert("Add at least one skill"); return; }
+  await fetch(`${API}/student-skills`,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({ studentId, skills:selectedSkills.map(s=>s.id), status:"PENDING" })
+  });
+  alert("Skills submitted! Proceed to Projects.");
+  show("pr");
+};
+
+/* ------------------- PROJECTS ------------------- */
+document.getElementById("addProjectBtn").onclick=()=>{
+  const container=document.getElementById("projectsContainer");
+  const div=document.createElement("div");
+  div.classList.add("project-item","border","rounded","p-4");
+  div.innerHTML=`
+    <label class="block font-semibold mb-1">Project Name *</label>
+    <input class="w-full border rounded p-2 projectName" />
+    <label class="block font-semibold mt-2 mb-1">Project Description *</label>
+    <textarea class="w-full border rounded p-2 projectDesc"></textarea>
+    <label class="block font-semibold mt-2 mb-1">GitHub / Website URL</label>
+    <input class="w-full border rounded p-2 projectLink" />
+  `;
+  container.appendChild(div);
+};
+
+projectsForm.onsubmit=async e=>{
+  e.preventDefault();
+  const projectItems=document.querySelectorAll(".project-item");
+  for(const item of projectItems){
+    const name=item.querySelector(".projectName").value.trim();
+    const desc=item.querySelector(".projectDesc").value.trim();
+    const link=item.querySelector(".projectLink").value.trim();
+    if(!name||!desc){ alert("Project Name and Description required"); return; }
+    await fetch(`${API}/projects`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({ studentId, name, description:desc, githubLink:link, status:"PENDING" })
+    });
+  }
+  alert("All projects submitted for mentor approval ✅");
+  window.location.href="users.html";
+};
+
+/* ------------------- INITIAL LOAD ------------------- */
+loadPredefinedOptions();
+</script>
+
+</body>
+</html>
